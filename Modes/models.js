@@ -61,7 +61,10 @@ Contact.init({
   },
   number : DataTypes.TEXT,
   begining : DataTypes.DATE,
-  number_of_person : DataTypes.INTEGER,
+  number_of_person : {
+    type : DataTypes.INTEGER,
+    defaultValue : 1
+  },
   circuit_id : {
     type : DataTypes.INTEGER,
     references : {
@@ -70,6 +73,15 @@ Contact.init({
       deferrable : Deferrable.INITIALLY_IMMEDIATE
     }
   },
+  mail : {
+    type : DataTypes.STRING(250),
+    allowNull : false
+  },
+  total_price : {
+    type: DataTypes.INTEGER,
+    allowNull : false
+  }
+  ,
   Completed : {
     type : DataTypes.TINYINT,
     defaultValue : 1
@@ -78,10 +90,12 @@ Contact.init({
     modelName : 'Contact',
     tableName : "contact",
     freezeTableName : false,
-    timestamps : true,
-    createdAt : "created",
-    updatedAt : false
+    timestamps : false
   })
+
+Contact.getData = function () {
+  
+}
 
 class Equipement extends Model {}
 Equipement.init({
@@ -109,6 +123,10 @@ Equipement.init({
   timestamps : false,
 })
 
+Equipement.getData = function () {
+  
+}
+
 class Included extends Model {}
 Included.init({
       id : {
@@ -133,6 +151,10 @@ Included.init({
   tableName : "included_in_price",
   timestamps : false
 })
+
+Included.getData = function () {
+  
+}
 
 class Itineraire extends Model {}
 
@@ -171,6 +193,39 @@ Itineraire.init({
   timestamps : false
 })
 
+Itineraire.getData = function () {
+  
+}
+
+class Adrenaline extends Model {}
+Adrenaline.init({
+      id : {
+    type : DataTypes.INTEGER,
+    primaryKey : true,
+    autoIncrement : true
+  },
+  content : {
+    type : DataTypes.TEXT,
+    allowNull : false
+  }
+  ,
+  circuit_id : {
+    type : DataTypes.INTEGER,
+    references : {
+      model : Circuit,
+      key : "id",
+      deferrable : Deferrable.INITIALLY_IMMEDIATE
+    }
+  }
+},{sequelize,modelName : "Adrenaline",
+  tableName : "adrenaline",
+  timestamps : false
+})
+
+Adrenaline.getData = function () {
+  
+}
+
 //Les jointure
 /*
 Contat et Circuit
@@ -183,10 +238,12 @@ Circuit.hasMany(Contact,{  foreignKey : {    name : "circuit_id",    allowNull :
 Circuit.hasMany(Equipement,{foreignKey : { name : "circuit_id",allowNull : false},onDelete : "CASCADE"})
 Circuit.hasMany(Included,{foreignKey : { name : "circuit_id",allowNull : false},onDelete : "CASCADE"})
 Circuit.hasMany(Itineraire,{foreignKey : { name : "circuit_id",allowNull : false},onDelete : "CASCADE"})
+Circuit.hasMany(Adrenaline,{foreignKey : { name : "circuit_id",allowNull : false },onDelete : "CASCADE"})
 Equipement.belongsTo(Circuit,{foreignKey : {name : "circuit_id"}})
 Included.belongsTo(Circuit,{foreignKey : {name : "circuit_id"}})
 Contact.belongsTo(Circuit,{foreignKey : {name : "circuit_id"}})
 Itineraire.belongsTo(Circuit,{foreignKey : {name : "circuit_id"}})
+Adrenaline.belongsTo(Circuit,{foreignKey : {name : "circuit_id"}})
 
 module.exports = {
   Circuit : Circuit,
@@ -194,5 +251,6 @@ module.exports = {
   Included : Included,
   Itineraire : Itineraire,
   Equipement : Equipement,
+  Adrenaline : Adrenaline,
   sequelize : sequelize
 }
