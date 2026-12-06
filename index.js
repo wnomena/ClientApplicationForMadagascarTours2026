@@ -5,12 +5,19 @@ const {InsertContact} = require("./Presenter/setter")
 const {RecuperationDeCircuitEtDetails} = require("./Presenter/getter")
 const {TypeOfData} = require("./Modes/CircuitTypeForAll")
 const { StandardContact } = require("./Modes/PosterForContact")
+const cors = require("cors")
 const app = express()
 app.use(express.json())
+app.use(express.urlencoded({extended : true}))
+app.use(cors({
+    credentials : true,
+    origin : "http://localhost:8443",
+    methods : ["GET","POST"]
+}))
 app.use(FileUpload({
     createParentPath : false
 }))
-const port = 5001
+const port = 5002
 sequelize.authenticate()
     .then(() => 
         sequelize.sync())

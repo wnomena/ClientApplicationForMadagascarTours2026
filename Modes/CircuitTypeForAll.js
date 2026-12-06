@@ -29,6 +29,7 @@ class TypeOfData {
      * @returns { Circuit[] }
      */
     Getter() {
+        console.log(this.liste_of_data)
         return this.typeOf(this.liste_of_data)
     }
     /**
